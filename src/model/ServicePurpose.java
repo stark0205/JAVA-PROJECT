@@ -1,6 +1,6 @@
 package model;
 
-// enum for service purpose / department
+
 public enum ServicePurpose
 {
     BANKING("Banking"),

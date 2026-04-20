@@ -3,6 +3,7 @@ import service.ServiceCounter;
 import ui.DisplayBoard;
 import ui.TokenPanel;
 import ui.CustomerView;
+import db.DatabaseManager;
 
 import javax.swing.SwingUtilities;
 
@@ -15,6 +16,10 @@ public class Main
     {
         System.out.println("=== Smart Token Management System ===");
         System.out.println("Starting up...\n");
+
+        // initialize database
+        DatabaseManager db = DatabaseManager.getInstance();
+        System.out.println("Database status: " + (db != null ? "OK" : "FAILED"));
 
         
         QueueManager qm = new QueueManager();
@@ -58,6 +63,7 @@ public class Main
                 if (c != null) c.shutdown();
             }
             qm.wakeAll();
+            DatabaseManager.getInstance().close();
             System.out.println("Goodbye!");
         }));
     }

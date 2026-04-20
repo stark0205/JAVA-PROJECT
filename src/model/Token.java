@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-// represents a service token given to a customer
+
 public class Token
 {
     private static int counter = 100;
@@ -63,7 +63,6 @@ public class Token
         return type == TokenType.EMERGENCY;
     }
 
-    @Override
     public String toString()
     {
         return id + " [" + type.getLabel() + "] " + purpose.getLabel() + " - " + name;

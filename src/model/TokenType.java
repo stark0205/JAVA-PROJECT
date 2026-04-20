@@ -1,6 +1,6 @@
 package model;
 
-// enum for token type
+
 public enum TokenType
 {
     REGULAR("Regular"),

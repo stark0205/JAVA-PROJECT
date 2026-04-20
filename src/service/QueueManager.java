@@ -2,6 +2,7 @@ package service;
 
 import model.Token;
 import exception.QueueException;
+import db.DatabaseManager;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -19,6 +20,18 @@ public class QueueManager
         this.regQ    = new LinkedList<>();
         this.emgQ    = new LinkedList<>();
         this.history = new ArrayList<>();
+
+        // load persisted history from database
+        try
+        {
+            List<String[]> saved = DatabaseManager.getInstance().getAllTokens();
+            history.addAll(saved);
+            System.out.println("Loaded " + saved.size() + " records from database.");
+        }
+        catch (Exception e)
+        {
+            System.err.println("Could not load history from DB: " + e.getMessage());
+        }
     }
 
     // add token to the right queue based on type
@@ -126,6 +139,16 @@ public class QueueManager
         if (history.size() > 50)
         {
             history.remove(history.size() - 1);
+        }
+
+        // persist to database
+        try
+        {
+            DatabaseManager.getInstance().insertToken(record);
+        }
+        catch (Exception e)
+        {
+            System.err.println("Could not save to DB: " + e.getMessage());
         }
     }
 
